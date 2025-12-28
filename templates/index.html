@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVNI Blogging Services</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<!-- Your custom CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top custom-navbar shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-gradient" href="/">AVNI's Blogs</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link scroll-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link scroll-link" href="#blog">Blog</a></li>
+        <li class="nav-item"><a class="nav-link scroll-link" href="#contact">Contact</a></li>
+
+        {% if 'user' in session %}
+        <li class="nav-item"><a class="nav-link scroll-link" href="{{ url_for('add_blog') }}">Add Blog</a></li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-sm btn-outline-light ms-3 px-3 logout-btn" href="{{ url_for('logout') }}">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link btn btn-sm btn-outline-light ms-3 px-3 login-btn" href="{{ url_for('login') }}">Login</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Header Section -->
+<header class="hero-header d-flex align-items-center" id="home">
+  <div class="container text-center text-white">
+    <h1 class="display-3 fw-bold animate-fade">Welcome to <span class="highlight">Avni's Space</span></h1>
+    <p class="lead mt-3 mb-4 animate-fade delay-1">Explore creativity, insights, and impactful stories that inspire growth and connection.</p>
+    
+    <div class="d-flex justify-content-center gap-3 animate-fade delay-2">
+      <a href="#blog" class="btn btn-lg btn-outline-light px-4">Start Exploring</a>
+      <a href="#contact" class="btn btn-lg btn-outline-light px-4">Contact Me</a>
+    </div>
+
+    <!-- Social Media Icons -->
+    <div class="social-icons mt-5 animate-fade delay-3">
+      <a href="https://www.linkedin.com" target="_blank"><i class="bi bi-linkedin"></i></a>
+      <a href="https://www.instagram.com" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="https://www.github.com" target="_blank"><i class="bi bi-github"></i></a>
+    </div>
+
+    <div class="scroll-down mt-4 animate-bounce">
+      <a href="#blog"><i class="bi bi-chevron-down fs-1 text-white"></i></a>
+    </div>
+  </div>
+</header>
+<!-- Styled Vintage Blog Carousel - Enlarged -->
+<section class="gallery bg-light py-5" id="gallery" style="background: #fdf9f4;">
+  <div class="container text-center">
+    <h2 style="
+      font-size: 2.6rem;
+      font-family: 'Georgia', serif;
+      margin-bottom: 40px;
+      color: #3c2f2f;
+      border-bottom: 2px solid #caa97e;
+      display: inline-block;
+      padding-bottom: 10px;
+    ">Weekly Inspiration</h2>
+
+    <!-- Carousel Container -->
+    <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel" style="max-width: 900px; margin: auto;">
+      <div class="carousel-inner" style="border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.15); overflow: hidden;">
+
+        <!-- First Slide (Text Card) -->
+        <div class="carousel-item active">
+          <div style="background: #f3e5d8; padding: 60px 50px; min-height: 400px; position: relative;">
+            <span style="position: absolute; top: 15px; left: 25px; background: #eac8c2; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem;">SKINCARE</span>
+            <span style="position: absolute; top: 15px; right: 25px; background: #fff; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem;">VOLUNTEERING</span>
+            <span style="position: absolute; bottom: 25px; left: 25px; background: #fff; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem;">ART</span>
+            <span style="position: absolute; bottom: 25px; right: 25px; background: #eac8c2; padding: 8px 14px; border-radius: 20px; font-size: 0.85rem;">FRIENDS</span>
+            <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem; margin-top: 80px;">My Archive of Inspiration This Week</h3>
+            <p style="font-size: 1rem; color: #444;">— Avni Kolapkar</p>
+          </div>
+        </div>
+
+        <!-- Second Slide (Image 1) -->
+        <div class="carousel-item">
+          <div style="background: #fdf9f4;">
+            <img src="{{ url_for('static', filename='images/readspace.jpg') }}" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Reading Space">
+          </div>
+        </div>
+
+        <!-- Third Slide (Image 2) -->
+        <div class="carousel-item">
+          <div style="background: #fdf9f4;">
+            <img src="{{ url_for('static', filename='images/notebook.jpg') }}" class="d-block w-100" style="height: 400px; object-fit: cover;" alt="Notebook">
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" style="background-color: #caa97e;"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" style="background-color: #caa97e;"></span>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- VLOG Category Navigation -->
+<style>
+.vertical-img {
+  height: 450px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.category-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.category-card:hover .vertical-img {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+  font-size: 1.2rem;
+  transition: background 0.3s ease;
+}
+
+.category-card:hover .overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.category-link {
+  text-decoration: none;
+}
+</style>
+<div style="text-align: center;">
+  <h2 style="
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-bottom: 4px solid #ff3d00;
+    display: inline-block;
+    padding-bottom: 10px;
+  ">
+    Avni Unfiltered Moments
+  </h2>
+</div>
+<!-- Blog Category Navigation Thumbnails -->
+<div class="container my-5 text-center">
+  <div class="row g-4">
+
+    <!-- Shopping -->
+    <div class="col-12 col-md-3">
+      <a href="{{ url_for('shopping') }}" class="category-link">
+        <div class="category-card">
+          <img src="{{ url_for('static', filename='vlog/v.png') }}" alt="Shopping" class="img-fluid vertical-img">
+          <div class="overlay">
+            <h5>SHOPPING</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Travel -->
+    <div class="col-12 col-md-3">
+      <a href="{{ url_for('travel') }}" class="category-link">
+        <div class="category-card">
+          <img src="{{ url_for('static', filename='vlog/l.png') }}" alt="Travel" class="img-fluid vertical-img">
+          <div class="overlay">
+            <h5>TRAVEL</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Beauty -->
+    <div class="col-12 col-md-3">
+      <a href="{{ url_for('beauty') }}" class="category-link">
+        <div class="category-card">
+          <img src="{{ url_for('static', filename='vlog/o.jpg') }}" alt="Beauty" class="img-fluid vertical-img">
+          <div class="overlay">
+            <h5>BEAUTY</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Home -->
+    <div class="col-12 col-md-3">
+      <a href="{{ url_for('home_blogs') }}" class="category-link">
+        <div class="category-card">
+          <img src="{{ url_for('static', filename='vlog/g.png') }}" alt="Home" class="img-fluid vertical-img">
+          <div class="overlay">
+            <h5>HOME</h5>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+</div>
+</section>
+<!-- Auto Horizontal Slideshow Section -->
+<section style="background: #fdfdfd; padding: 60px 20px; text-align: center;">
+  <h2 style="
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    letter-spacing: 1.5px;
+    border-bottom: 4px solid #ff3d00;
+    display: inline-block;
+    padding-bottom: 10px;
+  ">
+    Share Moments, Inspire Others
+  </h2>
+  <p style="max-width: 800px; margin: 0 auto 40px; font-size: 1.2rem; color: #555;">
+    Blogging isn't just writing — it's a way to relive your favorite memories, connect with the world, and inspire others by sharing your personal experiences and perspectives.
+  </p>
+
+  <div class="slideshow-wrapper" style="overflow: hidden; width: 100vw; border-radius: 0; box-shadow: none; position: relative;">
+    <div class="slideshow-track" id="slideshow-track" style="display: flex; transition: transform 1s ease;">
+      <img src="{{ url_for('static', filename='vlog/1.jpg') }}" style="width: 100vw; flex-shrink: 0;">
+      <img src="{{ url_for('static', filename='vlog/2.jpg') }}" style="width: 100vw; flex-shrink: 0;">
+      <img src="{{ url_for('static', filename='vlog/3.jpg') }}" style="width: 100vw; flex-shrink: 0;">
+      <img src="{{ url_for('static', filename='vlog/4.jpg') }}" style="width: 100vw; flex-shrink: 0;">
+    </div>
+  </div>
+</section>
+
+<script>
+  let slideIndex = 0;
+  const track = document.getElementById('slideshow-track');
+  const totalSlides = track.children.length;
+
+  function slideShow() {
+    slideIndex = (slideIndex + 1) % totalSlides;
+    track.style.transform = `translateX(-${slideIndex * 100}vw)`;
+  }
+
+  setInterval(slideShow, 3000);
+</script>
+<!-- CTA -->
+<section class="cta-section text-center text-white position-relative overflow-hidden">
+  <div class="container py-5">
+    <h2 class="display-5 fw-bold mb-3 animate-fade">Write your story, <span class="text-highlight">inspire the world.</span></h2>
+    <p class="lead mb-4 animate-fade delay-1">Every voice matters. Begin your blogging journey with us today!</p>
+    <a href="#contact" class="btn btn-lg btn-outline-light px-5 py-2 animate-fade delay-2">Join Now</a>
+  </div>
+  <div class="cta-bg-overlay"></div>
+</section>
+<!-- Contact -->
+<section class="contact-section py-5 bg-dark text-light" id="contact">
+  <div class="container">
+    
+    <!-- Contact Title -->
+    <h2 class="text-center mb-4 display-5 fw-bold text-gradient">Contact Us</h2>
+    
+    <div class="row justify-content-center">
+      <div class="col-md-6 text-center animate-fade">
+        
+        <!-- New Line Above QR -->
+        <h5 class="fw-semibold mb-3">📱 Scan the QR to Send a Review</h5>
+
+        <!-- QR Code -->
+        <div class="qr-container mb-3">
+          <img src="{{ url_for('static', filename='images/qr.png') }}" alt="QR Code" class="qr-img img-fluid shadow rounded">
+        </div>
+
+        <!-- Optional subtext -->
+        <small class="text-muted d-block mb-3">Your feedback helps us improve and grow</small>
+
+        <!-- Direct Email -->
+        <p>Or email us at 
+          <a href="mailto:livetherhythmm@gmail.com" class="text-info fw-semibold">
+            livetherhythmm@gmail.com
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Recommendations & Reviews (optional card kept for future use, now minimal) -->
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-8">
+        <div class="card bg-secondary text-light shadow-lg border-0">
+          <div class="card-body text-center py-4">
+            <h4 class="card-title fw-bold">We’d Love Your Thoughts!</h4>
+            <p class="card-text mt-3 px-md-4">Whether you have suggestions, praise, or ideas — your voice matters.</p>
+            <!-- Button removed as per your request -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- Footer -->
+<footer class="bg-secondary text-white py-4">
+  <div class="container text-center">
+    <p class="mb-2">© 2025 Avni's Blogs</p>
+    <div class="social-icons d-flex justify-content-center">
+      <a href="https://www.linkedin.com/in/yourprofile" target="_blank" class="mx-3" aria-label="LinkedIn">
+        <i class="bi bi-linkedin"></i>
+      </a>
+      <a href="https://github.com/yourprofile" target="_blank" class="mx-3" aria-label="GitHub">
+        <i class="bi bi-github"></i>
+      </a>
+      <a href="https://www.instagram.com/yourprofile" target="_blank" class="mx-3" aria-label="Instagram">
+        <i class="bi bi-instagram"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Your custom JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>  
+</body>
+</html>

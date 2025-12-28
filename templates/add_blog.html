@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if blog %}Edit{% else %}Add{% endif %} Blog</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+    body {
+      background: linear-gradient(120deg, #f6f9ff, #dbeafe);
+      padding: 40px;
+      margin: 0;
+    }
+    .form-card {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.3);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    h2 {
+      text-align: center;
+      font-weight: 700;
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #333;
+    }
+    .form-label {
+      font-weight: 500;
+      color: #111827;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      margin-top: 5px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      background-color: #fff;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-right: 10px;
+    }
+    .btn-primary {
+      background-color: #6366f1;
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #4f46e5;
+      transform: scale(1.05);
+    }
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+      transform: scale(1.05);
+    }
+    .image-preview {
+      max-width: 100%;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 25px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-card">
+    <h2>{% if blog %}✏️ Edit{% else %}➕ Add{% endif %} Blog</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <div>
+        <label for="title" class="form-label">Title</label>
+        <input type="text" name="title" id="title" class="form-control" value="{{ blog.title if blog else '' }}" placeholder="Enter blog title..." required>
+      </div>
+
+      <div>
+        <label for="content" class="form-label">Content</label>
+        <textarea name="content" id="content" rows="5" class="form-control" placeholder="Write your blog content..." required>{{ blog.content if blog else '' }}</textarea>
+      </div>
+
+      <div>
+        <label for="image" class="form-label">Image {% if blog and blog.image_filename %}(Leave empty to keep old image){% endif %}</label>
+        <input type="file" name="image" id="image" class="form-control" accept="image/*" {% if not blog %}required{% endif %}>
+        {% if blog and blog.image_filename %}
+          <img src="{{ url_for('static', filename='uploads/' ~ blog.image_filename) }}" class="image-preview" alt="Current Image">
+        {% endif %}
+      </div>
+
+      <div>
+        <label for="tag" class="form-label">Tag</label>
+        <input type="text" name="tag" id="tag" class="form-control" placeholder="Add tags..." value="{{ blog.tag if blog else '' }}">
+      </div>
+
+      <div>
+        <label for="category" class="form-label">Category</label>
+        <select name="category" id="category" class="form-control" required>
+          <option value="" disabled {% if not blog %}selected{% endif %}>Select category</option>
+          <option value="shopping" {% if blog and blog.category == 'shopping' %}selected{% endif %}>Shopping</option>
+          <option value="travel" {% if blog and blog.category == 'travel' %}selected{% endif %}>Travel</option>
+          <option value="beauty" {% if blog and blog.category == 'beauty' %}selected{% endif %}>Beauty</option>
+          <option value="home" {% if blog and blog.category == 'home' %}selected{% endif %}>Home</option>
+        </select>
+      </div>
+
+      {% if blog %}
+        <input type="hidden" name="id" value="{{ blog.id }}">
+      {% endif %}
+
+      <div class="d-flex mt-4">
+        <button type="submit" class="btn btn-primary">{% if blog %}💾 Update{% else %}📤 Publish{% endif %}</button>
+        <a href="{{ url_for('home') }}" class="btn btn-secondary">❌ Cancel</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
